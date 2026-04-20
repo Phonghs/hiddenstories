@@ -1,0 +1,151 @@
+server:
+  port: 8080
+
+api:
+  claude:
+    key: ${CLAUDE_API_KEY}
+    base-url: https://api.anthropic.com/v1
+    model-opus: claude-opus-4-6
+    model-sonnet: claude-sonnet-4-6
+    model-haiku: claude-haiku-4-5-20251001
+    max-tokens: 8000
+  elevenlabs:
+    key: ${ELEVENLABS_API_KEY}
+    base-url: https://api.elevenlabs.io/v1
+    # Voice: "Daniel" (ElevenLabs premade) — British, authoritative,
+    # cinematic narrator. Chosen for dark-tourism storytelling + clear
+    # pronunciation that benefits B1-B2 English learners.
+    # Alternatives if Daniel isn't accessible on this account:
+    #   Adam  pNInz6obpgDQGcFmaJgB  — deep American male, versatile
+    #   Clyde 2EiwWnXFnvU5JabPnv8n  — middle-aged storyteller, rich tone
+    voice-id: onwK4e9ZLuTAKqWW03F9
+    model-id: eleven_multilingual_v2
+  tavily:
+    key: ${TAVILY_API_KEY}
+    base-url: https://api.tavily.com
+  serper:
+    key: ${SERPER_API_KEY}
+    base-url: https://google.serper.dev
+  google-maps:
+    key: ${GOOGLE_MAPS_API_KEY}
+  pexels:
+    key: ${PEXELS_API_KEY:}
+    base-url: https://api.pexels.com
+  pixabay:
+    key: ${PIXABAY_API_KEY:}
+    base-url: https://pixabay.com/api
+
+stock-crawler:
+  enabled: true
+  # every 6 hours at minute 0
+  cron: "0 0 */6 * * *"
+  # stop crawling a category once it has this many clips
+  target-per-category: 12
+  # how many new clips to pull per provider per run per category
+  per-run-limit: 3
+  min-duration-sec: 5
+  max-duration-sec: 25
+  categories:
+    beach: tropical beach ocean waves
+    city: city skyline urban streets
+    crowd: crowded market tourists
+    nature: forest mountain landscape
+    nightlife: nightclub neon lights
+    temple: ancient temple ruins
+    generic: travel destination cinematic
+
+episode-crawler:
+  enabled: true
+  max-images-per-episode: 15
+  max-videos-per-episode: 5
+  clip-seconds-from-image: 6
+  request-timeout-sec: 20
+
+youtube:
+  # Disabled until OAuth is set up — see config/README.md
+  enabled: true
+  # Paths for Google OAuth — NEVER commit these files
+  credentials-file: ./config/youtube_client_secret.json
+  tokens-dir: ./config/youtube_tokens
+  # Privacy: "private" (review before publish) | "unlisted" | "public"
+  # NEVER change to "public" until you're confident the pipeline produces
+  # shipping-quality episodes end-to-end — a bad public upload hurts the channel.
+  privacy: private
+  # Category: 19 = Travel & Events, 27 = Education, 22 = People & Blogs
+  category-id: 27
+  made-for-kids: false
+  default-tags:
+    - travel unpacked
+    - dark tourism
+    - english listening practice
+    - luyen nghe tieng anh
+    - learn english b1 b2
+    - travel stories
+    - hidden side of tourism
+
+search:
+  max-per-episode-usd: 0.11
+  min-sources-threshold: 15
+  max-content-length: 50000
+  tavily:
+    max-queries-per-episode: 8
+    extract-max-urls: 10
+    advanced-cost: 0.005
+    extract-cost: 0.001
+  serper:
+    max-queries-per-episode: 6
+    query-cost: 0.0     # free tier 2500/month
+  google-maps:
+    max-places-per-episode: 12
+    min-rating-filter: 3
+
+pipeline:
+  workspace: ./workspace
+  voice:
+    # BALANCED for ESL learners + storytelling channel — not monotone, not theatrical.
+    # Iteration history:
+    #   style 0.80 → over-dramatic + 3× slow generation
+    #   style 0.25 → flat, boring, news-anchor feel
+    #   style 0.50 → expressive narrator, still clear (current)
+    #
+    #  - stability 0.40: allows emotional variance where the script asks for it
+    #                    (climax sounds different from reflective passages)
+    #  - similarity-boost 0.75: clear consonants without strangling prosody
+    #  - style 0.50: the "character" knob — narrator has personality again
+    #  - speed 0.92: learner-friendly pace, retention-safe
+    stability: 0.40
+    similarity-boost: 0.75
+    style: 0.50
+    speed: 0.92
+    speaking-rate-wpm: 125
+  subtitle:
+    whisper-model: large-v3
+    whisper-path: whisper
+    primary-lang: en
+    secondary-lang: vi
+  video:
+    ffmpeg-path: ffmpeg
+    resolution: 1920x1080
+    fps: 30
+    # Base music gain before sidechain ducking.
+    # Music automatically dips further whenever voice is active (-10dB approx).
+    music-volume: 0.22
+  content:
+    target-words: 1800
+    target-duration-minutes: 10
+    vocab-count: 8
+
+assets:
+  footage-dir: ./assets/footage
+  music-dir: ./assets/music
+  fonts-dir: ./assets/fonts
+  templates-dir: ./assets/templates
+  alias-map: ./config/alias_map.json
+  topic-bank: ./config/topic_bank.json
+
+spring:
+  thymeleaf:
+    prefix: classpath:/prompts/
+    suffix: .md
+    mode: TEXT
+    check-template-location: true

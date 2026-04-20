@@ -1,0 +1,49 @@
+[ {
+  "destination" : "Da Nang",
+  "region" : "Central Vietnam",
+  "estimatedDrama" : 8,
+  "hook" : "Vietnam's most liveable city has a coastline choking on its own success",
+  "used" : true
+}, {
+  "destination" : "Sapa",
+  "region" : "Northern Vietnam",
+  "estimatedDrama" : 8,
+  "hook" : "The misty mountains hide something the tour guides won't tell you",
+  "used" : false
+}, {
+  "destination" : "Ha Long Bay",
+  "region" : "Northern Vietnam",
+  "estimatedDrama" : 9,
+  "hook" : "UNESCO couldn't protect it from what happened next",
+  "used" : true
+}, {
+  "destination" : "Hoi An",
+  "region" : "Central Vietnam",
+  "estimatedDrama" : 7,
+  "hook" : "The ancient town is being loved to death — one lantern photo at a time",
+  "used" : false
+}, {
+  "destination" : "Dalat",
+  "region" : "Central Highlands",
+  "estimatedDrama" : 7,
+  "hook" : "The city of eternal spring is losing its soul to concrete and karaoke",
+  "used" : false
+}, {
+  "destination" : "Vung Tau",
+  "region" : "Southern Vietnam",
+  "estimatedDrama" : 7,
+  "hook" : "Saigon's weekend escape where the sea isn't as clean as the photos suggest",
+  "used" : false
+}, {
+  "destination" : "Mui Ne",
+  "region" : "Central Vietnam",
+  "estimatedDrama" : 6,
+  "hook" : "The sand dunes are Instagram gold — but the coastline is disappearing",
+  "used" : false
+}, {
+  "destination" : "Ninh Binh",
+  "region" : "Northern Vietnam",
+  "estimatedDrama" : 6,
+  "hook" : "The Ha Long Bay on land has a boatman problem nobody talks about",
+  "used" : false
+} ]

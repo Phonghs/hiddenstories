@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xargs wc:*)",
+      "Skill(claude-api)",
+      "Bash(python -c \"import json; d=json.load\\(open\\(r'F:/workspace/hiddenstories/workspace/EP001_phu_quest/research.json'\\)\\); print\\(list\\(d.keys\\(\\)\\)\\); print\\('mediaAssets count:', len\\(d.get\\('mediaAssets',[]\\)\\)\\); print\\('aspects count:', len\\(d.get\\('aspects',[]\\)\\)\\)\")"
+    ]
+  }
+}
